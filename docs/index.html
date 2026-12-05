@@ -247,8 +247,7 @@
 
   <script>
   // Click the photo: the first click mirrors it, the second spins it once,
-  // the third turns it back to face the original way, the fourth turns it over
-  // backward around its horizontal middle. Then the cycle starts again.
+  // the third turns it back to face the original way, the fourth spins it again.
   document.querySelectorAll('.info-photo img, .header-photo img').forEach(function(img) {
     var clicks = 0;
     var busy = false;
@@ -258,15 +257,13 @@
       if (clicks % 2 === 0) {
         img.classList.toggle('photo-mirrored');
         setTimeout(function() { busy = false; }, 650);
-      } else if (clicks % 4 === 1) {
-        img.classList.add('photo-spin');
       } else {
-        img.classList.add('photo-flip');
+        img.classList.add('photo-spin');
       }
       clicks++;
     });
     img.addEventListener('animationend', function() {
-      img.classList.remove('photo-spin', 'photo-flip');
+      img.classList.remove('photo-spin');
       busy = false;
     });
   });

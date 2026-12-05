@@ -309,19 +309,6 @@ a:active {
   animation: spinOnce 0.9s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Fourth click: the photo turns over backward once around the horizontal line
-   through the middle of the circle. Its back is hidden, so it disappears for the
-   half turn when it faces away, then comes back round to the front */
-@keyframes flipBackward {
-  from { transform: perspective(400px) rotateX(0deg); }
-  to   { transform: perspective(400px) rotateX(360deg); }
-}
-
-.photo-flip {
-  backface-visibility: hidden;
-  animation: flipBackward 1.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
 .no-underline {
   text-decoration: none;
 }
