@@ -24,6 +24,14 @@
     .link-list li { margin:3px 0; }
     .link-list li::marker { color:#CC8855; }
     .muted { color:rgba(255,253,218,.45); }
+    .lead { margin:14px 0 22px 0; font-size:1.05em; }
+    .block-title { color:#CC8855; font-weight:bold; font-size:1.05em; letter-spacing:.04em; margin:26px 0 6px 0; text-transform:uppercase; }
+    .rule { border:0; border-top:1px solid rgba(255,253,218,.2); margin:30px 0 6px 0; }
+    pre.code { background:rgba(255,253,218,.06); border:1px solid rgba(255,253,218,.12); border-radius:4px; padding:10px 12px; margin:6px 0 12px 0; overflow-x:auto; font-family:Menlo,Consolas,monospace; font-size:0.85em; line-height:1.45; color:rgba(255,253,218,.9); }
+    table.downloads { border-collapse:collapse; margin:8px 0 6px 0; width:100%; }
+    table.downloads td { padding:5px 14px 5px 0; border-bottom:1px solid rgba(255,253,218,.08); vertical-align:top; }
+    table.downloads td.files { white-space:nowrap; text-align:right; }
+    table.downloads a { border-bottom:1px solid rgba(255,253,218,.35); }
   </style>
 <script data-goatcounter="https://fpeckert.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -43,34 +51,45 @@
     </div>
 
     <div class='content-wrapper fade-in'>
-      <p style="margin: 12px 0 18px 0;">Crosswalk files for US counties across changing boundary definitions, 1790&ndash;present.</p>
+      <p class="lead"><a target="_blank" href="https://github.com/fpeckert/geocross"><b>geocross</b></a> is an open-source Python package that builds a geographical crosswalk between any two maps of the same territory. Below are crosswalks for US counties since 1790 that we built with it, and the paper that describes the method.</p>
 
-      <p><span class="section-label">collaborators</span> Eckert &middot; Gvirtz &middot; Liang &middot; Peters</p>
-      <p><span class="section-label">paper</span> <a target="_blank" href="../eglp.pdf">Constructing Geographical Crosswalks: Method and Application to US Counties since 1790</a> &middot; <a target="_blank" href="https://www.nber.org/papers/w26770">earlier version: NBER #26770</a></p>
-      <p><span class="section-label">abstract</span> A <i>geographical crosswalk</i> maps data from <i>reporting</i> spatial units, say counties in 1790, to <i>reference</i> units, say counties in 2010. We propose a general method that assigns each reporting unit&rsquo;s data to reference units in proportion to the area, or any other weighting variable such as population, that they share. We provide an open-source Python package that implements the method for any two maps and any weighting variable. Finally, we apply the package to build crosswalks for US counties since 1790 whose weights use information on lakes, wetlands and towns. Tested against records of where people lived, they assign half as many people to the wrong county as area alone.</p>
+      <div class="block-title">geocross</div>
+      <p>Give it a <i>reporting</i> map (the units for which your data are reported) and a <i>reference</i> map (the units you want the data on). It returns the share of each reporting unit that falls into each reference unit, by area or in proportion to any weighting variable, such as population, given as a third map.</p>
+      <p style="margin-bottom:2px;"><span class="section-label">install</span></p>
+      <pre class="code">pip install git+https://github.com/fpeckert/geocross</pre>
+      <p style="margin-bottom:2px;"><span class="section-label">use</span></p>
+      <pre class="code">from geocross import crosswalk, Map, WeightingMap
 
-      <p style="margin-bottom:0;"><span class="section-label">download the crosswalks</span></p>
-      <ul class="link-list">
-        <li>Counties of 1790&ndash;2000 to 2010 counties: <a href="Materials/Crosswalks/county_crosswalk_endyr_2010.csv" download>csv</a> &middot; <a href="Materials/Crosswalks/county_crosswalk_endyr_2010.dta.zip" download>Stata</a></li>
-        <li>Counties of 1790&ndash;2010 to 1990 counties: <a href="Materials/Crosswalks/county_crosswalk_endyr_1990.csv" download>csv</a> &middot; <a href="Materials/Crosswalks/county_crosswalk_endyr_1990.dta.zip" download>Stata</a></li>
-        <li>Counties of 1790&ndash;2010 to 1990 commuting zones: <a href="Materials/Crosswalks/cz_crosswalk.csv" download>csv</a> &middot; <a href="Materials/Crosswalks/cz_crosswalk.dta.zip" download>Stata</a></li>
-      </ul>
-      <p class="muted" style="margin-top:0;">Each file gives three weights: uniform weights (by area), and proportional weights by livable area and by population. Appendix C of the paper lists the variables and shows how to use the crosswalks.</p>
+cw = crosswalk(Map('counties_1900.shp', 'id'), Map('counties_2010.shp', 'id'),
+               weighting=WeightingMap('population_grid.tif'))</pre>
+      <p>Or from the command line: <code>crosswalk reporting.shp id reference.shp id crosswalk.csv</code>. The <a target="_blank" href="https://github.com/fpeckert/geocross#readme">user guide on GitHub</a> explains all options and includes a small worked example; Appendix B of the paper explains how the package computes the weights.</p>
 
-      <p style="margin-bottom:0;"><span class="section-label">make your own crosswalk</span></p>
-      <ul class="link-list">
-        <li><a target="_blank" href="https://github.com/fpeckert/geocross">geocross</a> <span class="muted">(Python package that builds a crosswalk between any two maps, with uniform or proportional weights; Appendix B of the paper explains how to use it)</span></li>
-        <li><a href="Materials/Shapefiles/cz1990_shapefile.zip" download>1990 commuting zone shapefile</a> &middot; <a target="_blank" href="https://healthinequality.org/data/">source</a></li>
-      </ul>
+      <hr class="rule">
+      <div class="block-title">County crosswalks, 1790&ndash;2010</div>
+      <p>Crosswalk files for US counties across changing boundary definitions, built with geocross.</p>
+      <table class="downloads">
+        <tr><td>Counties of 1790&ndash;2000 to 2010 counties</td><td class="files"><a href="Materials/Crosswalks/county_crosswalk_endyr_2010.csv" download>csv</a> &middot; <a href="Materials/Crosswalks/county_crosswalk_endyr_2010.dta.zip" download>Stata</a></td></tr>
+        <tr><td>Counties of 1790&ndash;2010 to 1990 counties</td><td class="files"><a href="Materials/Crosswalks/county_crosswalk_endyr_1990.csv" download>csv</a> &middot; <a href="Materials/Crosswalks/county_crosswalk_endyr_1990.dta.zip" download>Stata</a></td></tr>
+        <tr><td>Counties of 1790&ndash;2010 to 1990 commuting zones</td><td class="files"><a href="Materials/Crosswalks/cz_crosswalk.csv" download>csv</a> &middot; <a href="Materials/Crosswalks/cz_crosswalk.dta.zip" download>Stata</a></td></tr>
+      </table>
+      <p class="muted">Each file gives three weights: uniform weights (by area), and proportional weights by livable area and by population. Appendix C of the paper lists the variables and shows how to use the crosswalks. <a href="Materials/Shapefiles/cz1990_shapefile.zip" download>1990 commuting zone shapefile</a> (<a target="_blank" href="https://healthinequality.org/data/">source</a>).</p>
 
-      <p style="margin-bottom:0;"><span class="section-label">other ready-made crosswalks</span></p>
+      <hr class="rule">
+      <div class="block-title">The paper</div>
+      <p><a target="_blank" href="../eglp.pdf"><b>Constructing Geographical Crosswalks: Method and Application to US Counties since 1790</b></a><br><span class="muted">Fabian Eckert, Andr&eacute;s Gvirtz, Jack Liang, and Michael Peters &middot; December 2026 &middot; earlier version: <a target="_blank" href="https://www.nber.org/papers/w26770">NBER #26770</a></span></p>
+      <p>A <i>geographical crosswalk</i> maps data from <i>reporting</i> spatial units, say counties in 1790, to <i>reference</i> units, say counties in 2010. We propose a general method that assigns each reporting unit&rsquo;s data to reference units in proportion to the area, or any other weighting variable such as population, that they share. We provide an open-source Python package that implements the method for any two maps and any weighting variable. Finally, we apply the package to build crosswalks for US counties since 1790 whose weights use information on lakes, wetlands and towns. Tested against records of where people lived, they assign half as many people to the wrong county as area alone.</p>
+
+      <hr class="rule">
+      <div class="block-title">Other ready-made crosswalks</div>
       <ul class="link-list">
         <li><a target="_blank" href="https://s4.ad.brown.edu/Projects/Diversity/Researcher/Bridging.htm">Census tracts 1970&ndash;2010</a></li>
         <li><a target="_blank" href="https://www.icpsr.umich.edu/web/ICPSR/studies/6576">County Longitudinal Template</a></li>
         <li><a target="_blank" href="https://voices.uchicago.edu/richardhornbeck/">Hornbeck county boundary fixes 1880&ndash;1910</a></li>
       </ul>
 
-      <p><span class="section-label">citation</span> Fabian Eckert, Andr&eacute;s Gvirtz, Jack Liang, and Michael Peters. &ldquo;Constructing Geographical Crosswalks: Method and Application to US Counties since 1790.&rdquo; Working paper, December 2026. An earlier version appeared as NBER Working Paper #26770, 2020.</p>
+      <hr class="rule">
+      <div class="block-title">Citation</div>
+      <p>Fabian Eckert, Andr&eacute;s Gvirtz, Jack Liang, and Michael Peters. &ldquo;Constructing Geographical Crosswalks: Method and Application to US Counties since 1790.&rdquo; Working paper, December 2026. An earlier version appeared as NBER Working Paper #26770, 2020.</p>
 
       <br><br><br>
     </div>
