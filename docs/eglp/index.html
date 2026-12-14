@@ -46,21 +46,20 @@
       <p style="margin: 12px 0 18px 0;">Crosswalk files for US counties across changing boundary definitions, 1790&ndash;present.</p>
 
       <p><span class="section-label">collaborators</span> Eckert &middot; Gvirtz &middot; Liang &middot; Peters</p>
-      <p><span class="section-label">paper</span> <a target="_blank" href="../eglp.pdf">A Method to Construct Geographical Crosswalks with an Application to US Counties since 1790</a> &middot; <a target="_blank" href="https://www.nber.org/papers/w26770">NBER #26770</a></p>
-      <p><span class="section-label">info</span> Empirical researchers often have to map data provided for a &ldquo;reporting&rdquo; spatial unit, say, counties in 1900, to a &ldquo;reference&rdquo; one, say, counties in 2010. We discuss a general method to create such crosswalks: computing the share of the area of each reporting unit nested in a given reference unit. Using these shares, data can be re-aggregated from the reporting to the reference units. We apply the method to construct a crosswalk for mapping US county-level data from 1790 to 2010 to present-day county or commuting zone delineations. We then extend the method by computing the same shares using additional geographic information on livable terrain and historical data on the size and location of towns, which inform the distribution of population within counties in each decade. We also provide the code to generate other crosswalks given maps of reporting and reference units.</p>
+      <p><span class="section-label">paper</span> <a target="_blank" href="../eglp.pdf">Constructing Geographical Crosswalks: Method and Application to US Counties since 1790</a> &middot; <a target="_blank" href="https://www.nber.org/papers/w26770">earlier version: NBER #26770</a></p>
+      <p><span class="section-label">abstract</span> A <i>geographical crosswalk</i> maps data from <i>reporting</i> spatial units, say counties in 1790, to <i>reference</i> units, say counties in 2010. We propose a general method that assigns each reporting unit&rsquo;s data to reference units in proportion to the area, or any other weighting variable such as population, that they share. We provide an open-source Python package that implements the method for any two maps and any weighting variable. Finally, we apply the package to build crosswalks for US counties since 1790 whose weights use information on lakes, wetlands and towns. Tested against records of where people lived, they assign half as many people to the wrong county as area alone.</p>
 
       <p style="margin-bottom:0;"><span class="section-label">download the crosswalks</span></p>
       <ul class="link-list">
-        <li><a data-download="county_crosswalk_endyr_2010.csv" href="https://raw.githubusercontent.com/liang-jack-a/EGLP_Crosswalk/master/Crosswalks/county_crosswalk_endyr_2010.csv">Counties of 1790&ndash;2000 to 2010 counties</a> <span class="muted">(csv)</span></li>
-        <li><a data-download="cz_crosswalk.csv" href="https://raw.githubusercontent.com/liang-jack-a/EGLP_Crosswalk/master/Crosswalks/cz_crosswalk.csv">Counties of 1790&ndash;2010 to 1990 commuting zones</a> <span class="muted">(csv)</span></li>
-        <li><a target="_blank" href="https://github.com/liang-jack-a/EGLP_Crosswalk#readme">Readme: how to use the crosswalks</a></li>
+        <li>Counties of 1790&ndash;2000 to 2010 counties: <a href="Materials/Crosswalks/county_crosswalk_endyr_2010.csv" download>csv</a> &middot; <a href="Materials/Crosswalks/county_crosswalk_endyr_2010.dta.zip" download>Stata</a></li>
+        <li>Counties of 1790&ndash;2010 to 1990 counties: <a href="Materials/Crosswalks/county_crosswalk_endyr_1990.csv" download>csv</a> &middot; <a href="Materials/Crosswalks/county_crosswalk_endyr_1990.dta.zip" download>Stata</a></li>
+        <li>Counties of 1790&ndash;2010 to 1990 commuting zones: <a href="Materials/Crosswalks/cz_crosswalk.csv" download>csv</a> &middot; <a href="Materials/Crosswalks/cz_crosswalk.dta.zip" download>Stata</a></li>
       </ul>
-      <p class="muted" style="margin-top:0;">Each file gives three weights: by area, by livable area, and by population. The files come straight from the GitHub repository, so they are always the latest version.</p>
+      <p class="muted" style="margin-top:0;">Each file gives three weights: uniform weights (by area), and proportional weights by livable area and by population. Appendix C of the paper lists the variables and shows how to use the crosswalks.</p>
 
-      <p style="margin-bottom:0;"><span class="section-label">more on github</span></p>
+      <p style="margin-bottom:0;"><span class="section-label">make your own crosswalk</span></p>
       <ul class="link-list">
-        <li><a target="_blank" href="https://github.com/liang-jack-a/EGLP_Crosswalk">GitHub repository</a> <span class="muted">(the crosswalk to 1990 counties, Stata versions, examples in Python and Stata, and the code that builds the crosswalks)</span></li>
-        <li><a target="_blank" href="https://github.com/liang-jack-a/EGLP_Crosswalk/blob/master/Code/crosswalk_generic.py">Make your own crosswalk between any two maps</a> <span class="muted">(Python)</span> &middot; <a target="_blank" href="https://github.com/liang-jack-a/EGLP_Crosswalk/blob/master/Code/README_crosswalk_generation.md">readme</a></li>
+        <li><a target="_blank" href="https://github.com/fpeckert/geocross">geocross</a> <span class="muted">(Python package that builds a crosswalk between any two maps, with uniform or proportional weights; Appendix B of the paper explains how to use it)</span></li>
         <li><a href="Materials/Shapefiles/cz1990_shapefile.zip" download>1990 commuting zone shapefile</a> &middot; <a target="_blank" href="https://healthinequality.org/data/">source</a></li>
       </ul>
 
@@ -71,7 +70,7 @@
         <li><a target="_blank" href="https://voices.uchicago.edu/richardhornbeck/">Hornbeck county boundary fixes 1880&ndash;1910</a></li>
       </ul>
 
-      <p><span class="section-label">citation</span> Fabian Eckert, Andr&eacute;s Gvirtz, Jack Liang, and Michael Peters. &ldquo;A Method to Construct Geographical Crosswalks with an Application to US Counties since 1790.&rdquo; Working paper, November 2026. An earlier version appeared as NBER Working Paper #26770, 2020.</p>
+      <p><span class="section-label">citation</span> Fabian Eckert, Andr&eacute;s Gvirtz, Jack Liang, and Michael Peters. &ldquo;Constructing Geographical Crosswalks: Method and Application to US Counties since 1790.&rdquo; Working paper, December 2026. An earlier version appeared as NBER Working Paper #26770, 2020.</p>
 
       <br><br><br>
     </div>

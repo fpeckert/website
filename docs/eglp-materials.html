@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Fabian Eckert — A Method to Construct Geographical Crosswalks</title>
+  <title>Fabian Eckert — Constructing Geographical Crosswalks: Method and Application to US Counties since 1790</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="stylesheet" type="text/css" href="./style.css">
@@ -22,13 +22,22 @@
 
     <div class='content-wrapper fade-in'>
 
-      <p style="margin: 12px 0 18px 0; font-size: 0.9em;">We provide the following materials for A Method to Construct Geographical Crosswalks:</p>
+      <p style="margin: 12px 0 18px 0; font-size: 0.9em;">We provide the following materials for Constructing Geographical Crosswalks: Method and Application to US Counties since 1790:</p>
       <ul class="paper-list">
         <li>
           <span class="paper-date">[1]</span>
-          <a class="paper-title" href="./eglp">Data Files</a>
+          <a class="paper-title" target="_blank" href="./eglp.pdf">Paper</a>
+        </li>
+        <li>
+          <span class="paper-date">[2]</span>
+          <a class="paper-title" href="./eglp">Crosswalks for US counties since 1790</a>
+        </li>
+        <li>
+          <span class="paper-date">[3]</span>
+          <a class="paper-title" target="_blank" href="https://github.com/fpeckert/geocross">geocross: a Python package to build crosswalks between any two maps</a>
         </li>
       </ul>
+      <p style="margin: 18px 0 0 0; font-size: 0.9em;"><span style="color:#CC8855; font-weight:bold;">abstract</span> A <i>geographical crosswalk</i> maps data from <i>reporting</i> spatial units, say counties in 1790, to <i>reference</i> units, say counties in 2010. We propose a general method that assigns each reporting unit&rsquo;s data to reference units in proportion to the area, or any other weighting variable such as population, that they share. We provide an open-source Python package that implements the method for any two maps and any weighting variable. Finally, we apply the package to build crosswalks for US counties since 1790 whose weights use information on lakes, wetlands and towns. Tested against records of where people lived, they assign half as many people to the wrong county as area alone.</p>
 
     </div>
   </div>
